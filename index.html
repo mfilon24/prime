@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIME | Магазин & Обучение</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0b0b0b;
+            --bg-card: #141414;
+            --accent: #ff8a1f;
+            --accent-glow: rgba(255, 138, 31, 0.6);
+            --text-main: #eaeaea;
+            --text-muted: #9a9a9a;
+            --card-gradient: linear-gradient(145deg, #151515, #0f0f0f);
+            --card-border: #222;
+            --glow-animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px var(--accent-glow); }
+            to { box-shadow: 0 0 20px var(--accent-glow), 0 0 30px rgba(255, 138, 31, 0.2); }
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Заголовки в стиле логотипа */
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* Header */
+        header {
+            padding: 30px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            background: rgba(11, 11, 11, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent-glow);
+            text-decoration: none;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--accent); }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a0f00 0%, var(--bg-main) 70%);
+        }
+
+        .hero h1 { font-size: 4rem; margin: 0; }
+
+        /* Cards & Blocks */
+        section { padding: 80px 0; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--card-gradient);
+            border: 1px solid var(--card-border);
+            padding: 40px;
+            border-radius: 4px;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            animation: var(--glow-animation);
+        }
+
+        .card h3 { font-size: 1.2rem; margin-top: 0; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: var(--accent);
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 2px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #fff;
+            box-shadow: 0 0 25px var(--accent);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            margin-top: 20px;
+        }
+
+        /* Список реактивов */
+        .reagent-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .reagent-item span:last-child {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Ссылка на форум блок */
+        .forum-banner {
+            background: var(--bg-card);
+            padding: 60px;
+            text-align: center;
+            border: 1px solid var(--accent);
+            margin: 40px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--card-border);
+            font-size: 0.8rem;
+        }
+
+        .accent-line {
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            margin: 20px auto;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
+        <a href="#" class="logo-text">PRIME</a>
+        <nav>
+            <a href="#store">Обучение</a>
+            <a href="#reagents">Реактивы</a>
+            <a href="#forum">Форум</a>
+            <a href="#operator">Оператор</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>PRIME SHOP</h1>
+        <div class="accent-line"></div>
+        <p style="max-width: 600px; margin: 0 auto; color: var(--text-muted);">Премиальное качество, профессиональное обучение и лучшие реактивы на рынке.</p>
+    </div>
+</section>
+
+<section id="store">
+    <div class="container">
+        <h2>Обучение: Бизнес с нуля</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Запуск магазина</h3>
+                <p>Мы научим вас правильно открывать свой магазин с нуля, даже если у вас нет опыта. Мы передаем знания, которые экономят годы и миллионы.</p>
+                <div style="color: var(--accent); margin-top: 15px; font-size: 0.8rem;">● Пошаговый алгоритм</div>
+            </div>
+            <div class="card">
+                <h3>Безопасность</h3>
+                <p>Полный курс по анонимности, работе с крипто-платежами и защите данных вашего бизнеса в современных условиях.</p>
+                <div style="color: var(--accent); margin-top: 15px; font-size: 0.8rem;">● 100% Конфиденциально</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="reagents" style="background: #0f0f0f;">
+    <div class="container">
+        <h2>Раздел реактивов</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="reagent-item"><span>Конструктор A-PVP</span> <span>В наличии</span></div>
+                <div class="reagent-item"><span>Реактив 4-MMC</span> <span>В наличии</span></div>
+                <div class="reagent-item"><span>Растворители очищенные</span> <span>Склад</span></div>
+                <div class="reagent-item"><span>Лабораторное стекло</span> <span>В наличии</span></div>
+            </div>
+            <div class="card">
+                <h3>Техническое обучение</h3>
+                <p>Обучение процессам синтеза и очистки. Только практические знания от химиков-технологов с огромным стажем.</p>
+                <a href="#operator" class="btn btn-outline" style="width: 100%; text-align: center;">Узнать подробнее</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="forum">
+    <div class="container">
+        <div class="forum-banner">
+            <h2>Мы на форуме</h2>
+            <p>Отзывы, новости и поддержка на крупнейшей площадке страны</p>
+            <a href="https://www.legalizer.vip/forums/prime/" target="_blank" class="btn">Перейти на Legalizer.vip</a>
+        </div>
+    </div>
+</section>
+
+<section id="operator">
+    <div class="container" style="text-align: center;">
+        <h2>Связаться с нами</h2>
+        <p style="color: var(--text-muted);">Оператор ответит на любые вопросы по обучению или покупке оптовых партий.</p>
+        <a href="https://t.me/prime_operator" class="btn" style="padding: 20px 50px; font-size: 1rem;">Написать Оператору (TG)</a>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2024 PRIME — Экосистема вашего успеха. Все материалы предоставлены в ознакомительных целях.</p>
+    </div>
+</footer>
+
+</body>
+</html>

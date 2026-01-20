@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIME | Premium Business Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #060606;
+            --bg-card: rgba(20, 20, 20, 0.7);
+            --accent: #ff8a1f;
+            --accent-dark: #b35d00;
+            --accent-glow: rgba(255, 138, 31, 0.4);
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --card-border: rgba(255, 138, 31, 0.2);
+            --glass-blur: blur(12px);
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* Фоновый холст для искр */
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #110c05 0%, #060606 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Навигация */
+        header {
+            padding: 25px 0;
+            background: rgba(6, 6, 6, 0.8);
+            backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--card-border);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: 5px;
+            text-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 35px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            opacity: 0.8;
+        }
+
+        nav a:hover { opacity: 1; color: var(--accent); }
+
+        /* Герой */
+        .hero {
+            padding: 220px 0 120px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin: 0;
+            background: linear-gradient(to bottom, #fff 30%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 10px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 20px auto;
+            font-weight: 300;
+        }
+
+        /* Карточки */
+        section { padding: 100px 0; }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+            margin: 15px auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--card-border);
+            padding: 50px;
+            border-radius: 12px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 20px rgba(255, 138, 31, 0.1);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--accent);
+            font-size: 1.4rem;
+        }
+
+        /* Список реактивов */
+        .reagent-list { margin-top: 20px; }
+        .reagent-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-weight: 300;
+        }
+
+        .status {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: var(--accent);
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: 0.4s;
+            border: none;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #fff;
+            box-shadow: 0 0 30px var(--accent);
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        /* Форум-блок */
+        .forum-banner {
+            background: linear-gradient(rgba(255,138,31,0.05), rgba(255,138,31,0.05)), var(--bg-card);
+            border: 1px solid var(--accent);
+            padding: 80px 40px;
+            text-align: center;
+            border-radius: 20px;
+            backdrop-filter: var(--glass-blur);
+        }
+
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        /* Мобильность */
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="particles-js"></canvas>
+
+<header>
+    <div class="container header-inner">
+        <a href="#" class="logo-text">PRIME</a>
+        <nav>
+            <a href="#about">Обучение</a>
+            <a href="#reagents">Реактивы</a>
+            <a href="#forum">Форум</a>
+            <a href="#contacts">Связь</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container">
+            <h1>PRIME</h1>
+            <p>Элитная экосистема для профессионалов. Обучение, технологии и чистое сырье в одном месте.</p>
+            <a href="#contacts" class="btn">Начать работу</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Масштабирование Бизнеса</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Start-up Guide</h3>
+                    <p>Мы научим вас правильно открывать свой магазин с нуля. Полная дорожная карта: от подбора персонала до систем безопасности и анонимности.</p>
+                </div>
+                <div class="card">
+                    <h3>Lab Tech</h3>
+                    <p>Профессиональное обучение техническим процессам. Постановка синтеза, методы очистки и работа с профессиональным оборудованием.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reagents">
+        <div class="container">
+            <h2 class="section-title">Каталог Реактивов</h2>
+            <div class="card" style="max-width: 800px; margin: 0 auto;">
+                <div class="reagent-list">
+                    <div class="reagent-item"><span>Конструктор (Pure Grade)</span> <span class="status">В наличии</span></div>
+                    <div class="reagent-item"><span>Реактив 4-MMC (99% Clean)</span> <span class="status">В наличии</span></div>
+                    <div class="reagent-item"><span>Органические растворители</span> <span class="status">Доступно</span></div>
+                    <div class="reagent-item"><span>Спец. оборудование</span> <span class="status">Под заказ</span></div>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="#contacts" class="btn btn-outline">Запросить прайс-лист</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="forum">
+        <div class="container">
+            <div class="forum-banner">
+                <h2 style="font-family: 'Orbitron';">Официальная ветка</h2>
+                <p>Мы подтвердили статус надежного партнера на крупнейшей площадке Legalizer.</p>
+                <a href="https://www.legalizer.vip/forums/prime/" target="_blank" class="btn">Legalizer Forum</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" style="text-align: center;">
+        <div class="container">
+            <h2 class="section-title">Прямая связь</h2>
+            <p style="margin-bottom: 40px;">Конфиденциальные консультации по всем вопросам бизнеса и поставок.</p>
+            <a href="https://t.me/prime_operator" class="btn" style="box-shadow: 0 10px 30px rgba(255, 138, 31, 0.3);">Написать Оператору</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        &copy; 2026 PRIME ECOSYSTEM. ПРЕВОСХОДСТВО В КАЖДОЙ ДЕТАЛИ.
+    </div>
+</footer>
+
+<script>
+    // Скрипт для создания эффекта искр (Particles)
+    const canvas = document.getElementById('particles-js');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particlesArray;
+
+    class Particle {
+        constructor(x, y, directionX, directionY, size, color) {
+            this.x = x;
+            this.y = y;
+            this.directionX = directionX;
+            this.directionY = directionY;
+            this.size = size;
+            this.color = color;
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+        }
+        update() {
+            if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+            if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+            this.x += this.directionX;
+            this.y += this.directionY;
+            this.draw();
+        }
+    }
+
+    function init() {
+        particlesArray = [];
+        let numberOfParticles = (canvas.height * canvas.width) / 9000;
+        for (let i = 0; i < numberOfParticles; i++) {
+            let size = (Math.random() * 2) + 1;
+            let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+            let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+            let directionX = (Math.random() * 0.5) - 0.25;
+            let directionY = (Math.random() * 0.5) - 0.25;
+            let color = '#ff8a1f';
+            particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+        }
+    }
+
+    function animate() {
+        requestAnimationFrame(animate);
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        for (let i = 0; i < particlesArray.length; i++) {
+            particlesArray[i].update();
+        }
+    }
+
+    window.addEventListener('resize', () => {
+        canvas.width = innerWidth;
+        canvas.height = innerHeight;
+        init();
+    });
+
+    init();
+    animate();
+</script>
+
+</body>
+</html>
